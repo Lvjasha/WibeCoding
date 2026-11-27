@@ -1,0 +1,85 @@
+151 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+151 INFO: Python: 3.12.3
+170 INFO: Platform: Windows-11-10.0.22000-SP0
+170 INFO: Python environment: C:\Python312
+171 INFO: wrote D:\WibeCoding\time_tracker\TimeTracker.spec
+173 INFO: Removing temporary files and cleaning cache in C:\Users\Lvjasha\AppData\Local\pyinstaller
+175 INFO: Module search paths (PYTHONPATH):
+['D:\\WibeCoding\\time_tracker',
+ 'C:\\Python312\\python312.zip',
+ 'C:\\Python312\\DLLs',
+ 'C:\\Python312\\Lib',
+ 'C:\\Python312',
+ 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages',
+ 'C:\\Python312\\Lib\\site-packages',
+ 'C:\\Python312\\Lib\\site-packages\\win32',
+ 'C:\\Python312\\Lib\\site-packages\\win32\\lib',
+ 'C:\\Python312\\Lib\\site-packages\\pythonwin',
+ 'D:\\WibeCoding\\time_tracker',
+ 'D:\\WibeCoding\\time_tracker\\src']
+651 INFO: Appending 'datas' from .spec
+651 INFO: checking Analysis
+652 INFO: Building Analysis because Analysis-00.toc is non existent
+652 INFO: Looking for Python shared library...
+652 INFO: Using Python shared library: C:\Python312\python312.dll
+652 INFO: Running Analysis Analysis-00.toc
+652 INFO: Target bytecode optimization level: 0
+652 INFO: Initializing module dependency graph...
+653 INFO: Initializing module graph hook caches...
+697 INFO: Analyzing modules for base_library.zip ...
+1561 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+2542 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+3515 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+4514 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+4956 INFO: Caching module dependency graph...
+4991 INFO: Analyzing D:\WibeCoding\time_tracker\src\main.py
+5008 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+5193 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+5335 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+7284 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+9993 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+23527 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+26051 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+26346 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+26721 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+26765 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+26867 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+26922 INFO: Processing module hooks (post-graph stage)...
+26944 INFO: Performing binary vs. data reclassification (133 entries)
+27012 INFO: Looking for ctypes DLLs
+27029 INFO: Analyzing run-time hooks ...
+27030 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks\\rthooks'
+27032 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks\\rthooks'
+27034 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+27036 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyInstaller\\hooks'
+27044 INFO: Creating base_library.zip...
+27062 INFO: Looking for dynamic libraries
+27320 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\shiboken6']
+27320 INFO: Extra DLL search directories (PATH): ['C:\\Users\\Lvjasha\\AppData\\Roaming\\Python\\Python312\\site-packages\\PySide6']
+28311 INFO: Warnings written to D:\WibeCoding\time_tracker\build\TimeTracker\warn-TimeTracker.txt
+28329 INFO: Graph cross-reference written to D:\WibeCoding\time_tracker\build\TimeTracker\xref-TimeTracker.html
+28345 INFO: checking PYZ
+28345 INFO: Building PYZ because PYZ-00.toc is non existent
+28345 INFO: Building PYZ (ZlibArchive) D:\WibeCoding\time_tracker\build\TimeTracker\PYZ-00.pyz
+28504 INFO: Building PYZ (ZlibArchive) D:\WibeCoding\time_tracker\build\TimeTracker\PYZ-00.pyz completed successfully.
+28512 INFO: checking PKG
+28512 INFO: Building PKG because PKG-00.toc is non existent
+28512 INFO: Building PKG (CArchive) TimeTracker.pkg
+40791 INFO: Building PKG (CArchive) TimeTracker.pkg completed successfully.
+40794 INFO: Bootloader C:\Users\Lvjasha\AppData\Roaming\Python\Python312\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+40794 INFO: checking EXE
+40794 INFO: Building EXE because EXE-00.toc is non existent
+40794 INFO: Building EXE from EXE-00.toc
+40795 INFO: Copying bootloader EXE to D:\WibeCoding\time_tracker\dist\TimeTracker.exe
+40868 INFO: Copying icon to EXE
+40904 WARNING: Execution of 'CopyIcons' failed on attempt #1 / 20: error(110, 'EndUpdateResourceW', 'Системе не удается открыть указанное устройство или файл.'). Retrying in 0.05 second(s)...
+40958 INFO: Copying 0 resources to EXE
+40958 INFO: Embedding manifest in EXE
+40993 WARNING: Execution of 'write_manifest_to_executable' failed on attempt #1 / 20: error(110, 'EndUpdateResourceW', 'Системе не удается открыть указанное устройство или файл.'). Retrying in 0.05 second(s)...
+41047 INFO: Appending PKG archive to EXE
+41112 INFO: Fixing EXE headers
+41527 INFO: Building EXE from EXE-00.toc completed successfully.
+41530 INFO: Build complete! The results are available in: D:\WibeCoding\time_tracker\dist
+C:\Python312\python.exe -m PyInstaller --noconfirm --clean --onefile --name TimeTracker --windowed --icon D:\WibeCoding\time_tracker\assets\app.ico --add-data D:\WibeCoding\time_tracker\assets;assets --paths D:\WibeCoding\time_tracker\src --hidden-import win32api --hidden-import psutil --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtWebEngineWidgets --exclude-module PySide6.QtWebEngineQuick --exclude-module PySide6.Qt3DCore --exclude-module PySide6.Qt3DRender --exclude-module PySide6.QtMultimedia --exclude-module PySide6.QtMultimediaWidgets --exclude-module PySide6.QtQuick --exclude-module PySide6.QtQuick3D --exclude-module PySide6.QtQuickWidgets --exclude-module PySide6.QtQml --exclude-module PySide6.QtQuickControls2 --exclude-module PySide6.QtCharts --exclude-module PySide6.QtDataVisualization --exclude-module PySide6.QtVirtualKeyboard --exclude-module tkinter --exclude-module unittest --exclude-module pydoc D:\WibeCoding\time_tracker\src\main.py
+
+Готово: D:\WibeCoding\time_tracker\dist\TimeTracker.exe (47.8 МБ)

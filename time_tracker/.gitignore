@@ -1,0 +1,12 @@
+data/
+.venv/
+build/
+dist/
+build_onedir/
+dist_onedir/
+TimeTracker.spec
+shots/
+__pycache__/
+*.pyc
+run.log
+demo.db
