@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Сборка PyInstaller
+koda_pet/build/
+koda_pet/dist/
+build/
+dist/
+
+# Локальные данные и артефакты проверок
+koda_pet/data/
+koda_pet/data_*/
+koda_pet/shots/
+*.log
+
+# Резервные копии правок
+*.bak
+*.bak[0-9]*
+
+# Рабочая копия проекта
+koda_pet_work/
+
+# Медиа во временных папках
+*.webp
+*.mp4
