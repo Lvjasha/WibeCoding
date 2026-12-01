@@ -18,11 +18,11 @@ ENCODING = "utf-8-sig"
 LOG_HEADER = ["Дата", "Время", "Программа", "Тип", "Окно или вкладка",
               "Ссылка", "Заголовок страницы (h1)", "Заголовок окна", "Процесс",
               "Длительность", "Секунды"]
-REPORT_HEADER = ["Раздел", "Название", "Программа", "Ссылка",
+REPORT_HEADER = ["Раздел", "Время открытия", "Название", "Программа", "Ссылка",
                  "Заголовок страницы (h1)", "Интервалов", "Время", "Секунды"]
 REPORT_SHEETS = (
     ("Программы", ["Название", "Интервалов", "Время", "Секунды"]),
-    ("Окна и вкладки", ["Название", "Программа", "Ссылка",
+    ("Окна и вкладки", ["Время открытия", "Название", "Программа", "Ссылка",
                         "Заголовок страницы (h1)", "Интервалов", "Время", "Секунды"]),
     ("По дням", ["Дата", "Главное", "Ссылка", "Заголовок страницы (h1)", "Время",
                  "Секунды"]),
@@ -99,24 +99,35 @@ def log_rows(database: db_mod.Database, day: date, mode: str = "all",
     return rows
 
 
+def fmt_opened(ts) -> str:
+    """Самый ранний момент открытия окна или вкладки в выбранном периоде."""
+    if not ts:
+        return ""
+    return datetime.fromtimestamp(float(ts)).strftime("%d.%m.%Y %H:%M")
+
+
 def report_rows(database: db_mod.Database, start: float,
                 end: float) -> list[list]:
-    """Сводка отчёта: программы, окна и вкладки, дни."""
+    """Сводка отчёта: программы, окна и вкладки, дни.
+
+    Строки единые: раздел, время открытия, название, программа, ссылка, h1,
+    интервалов, время, секунды. Время открытия известно только для окон и вкладок.
+    """
     rows: list[list] = []
     for app, secs, count in database.by_app("focus", start, end):
-        rows.append(["Программы", app, app, "", "", count, fmt_total(secs),
+        rows.append(["Программы", "", app, app, "", "", count, fmt_total(secs),
                      int(round(secs))])
-    for label, app, secs, count, url, heading in \
-            database.by_window("focus", start, end)[:300]:
-        rows.append(["Окна и вкладки", label or app, app, url, heading, count,
-                     fmt_total(secs), int(round(secs))])
+    windows = database.by_window("focus", start, end)[:300]
+    for label, app, secs, count, url, heading, opened in windows:
+        rows.append(["Окна и вкладки", fmt_opened(opened), label or app, app, url,
+                     heading, count, fmt_total(secs), int(round(secs))])
     for day_key, secs, top, tab, url, heading in database.by_day("focus", start, end):
         try:
             label = datetime.strptime(day_key, "%Y-%m-%d").strftime("%d.%m.%Y")
         except ValueError:
             label = day_key
         detail = top + (f" · {tab}" if tab and tab != top else "")
-        rows.append(["По дням", label, detail, url, heading, "", fmt_total(secs),
+        rows.append(["По дням", "", label, detail, url, heading, "", fmt_total(secs),
                      int(round(secs))])
     return rows
 
@@ -135,10 +146,10 @@ def _write_log_xlsx(path: Path, rows: list[list]) -> Path:
 
 
 def _write_report_xlsx(path: Path, rows: list[list]) -> Path:
-    programs = [[row[1], row[5], row[6], row[7]]
+    programs = [[row[2], row[6], row[7], row[8]]
                 for row in rows if row[0] == "Программы"]
     windows = [row[1:] for row in rows if row[0] == "Окна и вкладки"]
-    days = [[row[1], row[2], row[3], row[4], row[6], row[7]]
+    days = [[row[2], row[3], row[4], row[5], row[7], row[8]]
             for row in rows if row[0] == "По дням"]
     sheets = [
         Sheet(REPORT_SHEETS[0][0], REPORT_SHEETS[0][1], programs),

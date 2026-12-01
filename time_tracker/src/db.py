@@ -205,11 +205,11 @@ class Database:
         return [(r["app"], float(r["secs"] or 0.0), int(r["cnt"])) for r in rows]
 
     def by_window(self, kind: str, start: float,
-                  end: float) -> list[tuple[str, str, float, int, str, str]]:
+                  end: float) -> list[tuple[str, str, float, int, str, str, float]]:
         """Название, программа, время, интервалов, ссылка и h1 самой долгой страницы."""
         rows = self._conn.execute(
             "SELECT CASE WHEN is_browser = 1 AND tab <> '' THEN tab ELSE title END AS label, "
-            "app, url, heading, "
+            "app, url, heading, MIN(start_ts) AS first_start, "
             f"{_CLIPPED} AS secs, COUNT(*) AS cnt FROM sessions "
             f"WHERE kind = ? AND {_IN_RANGE} GROUP BY label, app, url, heading",
             (end, start, kind, start, end)).fetchall()
@@ -220,13 +220,16 @@ class Database:
         merged: dict[tuple[str, str], list] = {}
         for r in rows:
             secs = float(r["secs"] or 0.0)
-            bucket = merged.setdefault((r["label"], r["app"]), [0.0, 0, "", "", -1.0])
+            bucket = merged.setdefault((r["label"], r["app"]), [0.0, 0, "", "", -1.0, None])
             bucket[0] += secs
             bucket[1] += int(r["cnt"])
             if (r["url"] or r["heading"]) and secs > bucket[4]:
                 bucket[2], bucket[3], bucket[4] = r["url"] or "", r["heading"] or "", secs
+            if r["first_start"] is not None and (bucket[5] is None
+                    or r["first_start"] < bucket[5]):
+                bucket[5] = r["first_start"]
         ordered = sorted(merged.items(), key=lambda item: item[1][0], reverse=True)
-        return [(label, app, b[0], b[1], b[2], b[3]) for (label, app), b in ordered]
+        return [(label, app, b[0], b[1], b[2], b[3], b[5]) for (label, app), b in ordered]
 
     def by_day(self, kind: str, start: float,
                end: float) -> list[tuple[str, float, str, str, str, str]]:

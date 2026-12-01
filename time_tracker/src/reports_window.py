@@ -18,6 +18,13 @@ from settings import Settings
 from ui import ACCENT, GREEN, MUTED, RED, Card, make_icon
 from widgets import DayChart, EmptyState, StatCard, TimeRow, divider
 
+def _opened_text(opened: float) -> str:
+    """Дата и время самого раннего открытия окна."""
+    if not opened:
+        return ""
+    return datetime.fromtimestamp(float(opened)).strftime("%d.%m.%Y %H:%M")
+
+
 # id -> (подпись, дней)
 PERIODS = [
     ("today", "Сегодня", 1),
@@ -394,11 +401,12 @@ class ReportsWindow(QWidget):
             self._add("windows", EmptyState("Нет данных об окнах и вкладках."))
             return
         peak = windows[0][2] or 1.0
-        for index, (label, app, secs, count, url, heading) in enumerate(windows[:300]):
+        for index, (label, app, secs, count, url, heading, opened) in enumerate(windows[:300]):
             if index:
                 self._add("windows", divider())
             subtitle = (f"{app} · "
-                        f"{plural(count, 'интервал', 'интервала', 'интервалов')}")
+                        f"{plural(count, 'интервал', 'интервала', 'интервалов')}"
+                        + (f" · открыто {_opened_text(opened)}" if opened else ""))
             row = TimeRow(label or app, subtitle,
                           "#a78bfa" if index < 3 else "#5b6478")
             if heading:
